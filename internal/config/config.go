@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 
 	"github.com/sethvargo/go-envconfig"
 	yaml "gopkg.in/yaml.v3"
@@ -42,7 +43,13 @@ func Load() (*Config, error) {
 		return nil, err
 	}
 
-	configPath := envConfig.ConfigPath
+	configPath, err := expandHomeDir(envConfig.ConfigPath)
+	if err != nil {
+		return nil, fmt.Errorf("config path: %w", err)
+	}
+	if configPath != "" {
+		configPath = filepath.Clean(configPath)
+	}
 	if configPath == "" {
 		configPath = defaultConfigPath
 	}
@@ -143,6 +150,17 @@ func createDefaultConfigFile(path string) (*fileConfig, error) {
 		return nil, err
 	}
 	return &fileConfig{}, nil
+}
+
+func expandHomeDir(path string) (string, error) {
+	if strings.HasPrefix(path, "~") {
+		homeDir, err := os.UserHomeDir()
+		if err != nil {
+			return "", fmt.Errorf("cannot expand ~: %w", err)
+		}
+		return strings.Replace(path, "~", homeDir, 1), nil
+	}
+	return path, nil
 }
 
 func defaultConfigPath() (string, error) {
