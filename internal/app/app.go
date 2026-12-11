@@ -256,13 +256,15 @@ func (a *App) printSessionList(onlyExisting bool) {
 }
 
 func formatSessionLine(s *session.Session) string {
-	name := s.Name
+	line := s.Name
 	if len(s.Aliases) > 0 {
-		name += fmt.Sprintf(" (%s)", strings.Join(s.Aliases, ", "))
+		line += fmt.Sprintf(" (%s)", strings.Join(s.Aliases, ", "))
 	}
-	line := fmt.Sprintf("%s [%s]", name, s.Dir)
+	if s.Dir != "" {
+		line += "  " + s.Dir
+	}
 	if s.Exists {
-		line += " *"
+		line = "• " + line
 	}
 	return line
 }

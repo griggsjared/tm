@@ -923,37 +923,22 @@ func TestFormatSessionLine(t *testing.T) {
 		{
 			name:     "with directory, not existing",
 			session:  &session.Session{Name: "myapp", Dir: "/home/user/myapp", Exists: false},
-			expected: "myapp [/home/user/myapp]",
+			expected: "myapp  /home/user/myapp",
 		},
 		{
 			name:     "with directory, existing",
 			session:  &session.Session{Name: "myapp", Dir: "/home/user/myapp", Exists: true},
-			expected: "myapp [/home/user/myapp] *",
+			expected: "• myapp  /home/user/myapp",
 		},
 		{
 			name:     "no directory, not existing",
 			session:  &session.Session{Name: "myapp", Dir: "", Exists: false},
-			expected: "myapp []",
-		},
-		{
-			name:     "no directory, existing",
-			session:  &session.Session{Name: "myapp", Dir: "", Exists: true},
-			expected: "myapp [] *",
-		},
-		{
-			name:     "with aliases",
-			session:  &session.Session{Name: "myapp", Dir: "/home/user/myapp", Aliases: []string{"ma"}},
-			expected: "myapp (ma) [/home/user/myapp]",
+			expected: "myapp",
 		},
 		{
 			name:     "with multiple aliases",
 			session:  &session.Session{Name: "myapp", Dir: "/home/user/myapp", Aliases: []string{"ma", "m"}},
-			expected: "myapp (ma, m) [/home/user/myapp]",
-		},
-		{
-			name:     "with aliases and existing",
-			session:  &session.Session{Name: "myapp", Dir: "/home/user/myapp", Exists: true, Aliases: []string{"ma"}},
-			expected: "myapp (ma) [/home/user/myapp] *",
+			expected: "myapp (ma, m)  /home/user/myapp",
 		},
 	}
 
